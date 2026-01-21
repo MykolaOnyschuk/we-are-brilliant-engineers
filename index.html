@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Smash Bros Tournament</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Welcome Popup -->
+    <div class="popup-overlay" id="welcomePopup">
+        <div class="popup-container">
+            <div class="popup-glow"></div>
+            <div class="popup-content">
+                <div class="popup-icon">
+                    <svg viewBox="0 0 100 100" class="smash-logo">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient1)" stroke-width="3"/>
+                        <line x1="15" y1="50" x2="85" y2="50" stroke="url(#gradient1)" stroke-width="4"/>
+                        <defs>
+                            <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ff6b35"/>
+                                <stop offset="50%" style="stop-color:#f72585"/>
+                                <stop offset="100%" style="stop-color:#7209b7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="popup-title">Hey Seth</h1>
+                <p class="popup-message">We are a company full of <span class="highlight">brilliant engineers</span></p>
+                <div class="popup-particles">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <button class="popup-btn" onclick="closePopup()">
+                    <span>Enter Tournament</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container" id="mainContent">
+        <!-- Animated Background -->
+        <div class="bg-animation">
+            <div class="bg-gradient"></div>
+            <div class="grid-overlay"></div>
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 60 60">
+                        <circle cx="30" cy="30" r="28" fill="none" stroke="url(#logoGrad)" stroke-width="2"/>
+                        <line x1="8" y1="30" x2="52" y2="30" stroke="url(#logoGrad)" stroke-width="3"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ff6b35"/>
+                                <stop offset="100%" style="stop-color:#f72585"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="logo-text">SMASH<span>ARENA</span></h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat-box">
+                    <span class="stat-value" id="playerCount">0</span>
+                    <span class="stat-label">Players</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="spotsLeft">16</span>
+                    <span class="stat-label">Spots Left</span>
+                </div>
+                <button class="admin-btn" onclick="openAdminPanel()">⚙️ Edit</button>
+            </div>
+        </header>
+
+        <!-- Tournament Section -->
+        <section class="tournament-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-accent"></span>
+                    Tournament Bracket
+                    <span class="title-accent"></span>
+                </h2>
+                <p class="section-subtitle">16 Warriors • 1 Champion</p>
+            </div>
+
+            <!-- Bracket Container -->
+            <div class="bracket-wrapper">
+                <div class="bracket-container">
+                    <!-- Round 1 - 16 players (8 matches) -->
+                    <div class="round round-1">
+                        <h3 class="round-title">Round 1</h3>
+                        <div class="matches">
+                            <div class="match" data-match="1">
+                                <div class="match-slot" data-slot="1" data-round="1" data-position="1">
+                                    <span class="slot-number">1</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(1)">+</button>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot" data-slot="2" data-round="1" data-position="2">
+                                    <span class="slot-number">2</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(2)">+</button>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match" data-match="2">
+                                <div class="match-slot" data-slot="3" data-round="1" data-position="3">
+                                    <span class="slot-number">3</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(3)">+</button>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot" data-slot="4" data-round="1" data-position="4">
+                                    <span class="slot-number">4</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(4)">+</button>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match" data-match="3">
+                                <div class="match-slot" data-slot="5" data-round="1" data-position="5">
+                                    <span class="slot-number">5</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(5)">+</button>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot" data-slot="6" data-round="1" data-position="6">
+                                    <span class="slot-number">6</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(6)">+</button>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match" data-match="4">
+                                <div class="match-slot" data-slot="7" data-round="1" data-position="7">
+                                    <span class="slot-number">7</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(7)">+</button>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot" data-slot="8" data-round="1" data-position="8">
+                                    <span class="slot-number">8</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(8)">+</button>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match" data-match="5">
+                                <div class="match-slot" data-slot="9" data-round="1" data-position="9">
+                                    <span class="slot-number">9</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(9)">+</button>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot" data-slot="10" data-round="1" data-position="10">
+                                    <span class="slot-number">10</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(10)">+</button>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match" data-match="6">
+                                <div class="match-slot" data-slot="11" data-round="1" data-position="11">
+                                    <span class="slot-number">11</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(11)">+</button>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot" data-slot="12" data-round="1" data-position="12">
+                                    <span class="slot-number">12</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(12)">+</button>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match" data-match="7">
+                                <div class="match-slot" data-slot="13" data-round="1" data-position="13">
+                                    <span class="slot-number">13</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(13)">+</button>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot" data-slot="14" data-round="1" data-position="14">
+                                    <span class="slot-number">14</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(14)">+</button>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match" data-match="8">
+                                <div class="match-slot" data-slot="15" data-round="1" data-position="15">
+                                    <span class="slot-number">15</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(15)">+</button>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot" data-slot="16" data-round="1" data-position="16">
+                                    <span class="slot-number">16</span>
+                                    <span class="player-name">Open Slot</span>
+                                    <button class="join-btn" onclick="joinTournament(16)">+</button>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Round 2 - Quarterfinals -->
+                    <div class="round round-2">
+                        <h3 class="round-title">Quarterfinals</h3>
+                        <div class="matches">
+                            <div class="match future-match" data-match="9">
+                                <div class="match-slot future-slot" data-bracket="q1-a">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot future-slot" data-bracket="q1-b">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match future-match" data-match="10">
+                                <div class="match-slot future-slot" data-bracket="q2-a">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot future-slot" data-bracket="q2-b">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match future-match" data-match="11">
+                                <div class="match-slot future-slot" data-bracket="q3-a">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot future-slot" data-bracket="q3-b">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match future-match" data-match="12">
+                                <div class="match-slot future-slot" data-bracket="q4-a">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot future-slot" data-bracket="q4-b">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Round 3 - Semifinals -->
+                    <div class="round round-3">
+                        <h3 class="round-title">Semifinals</h3>
+                        <div class="matches">
+                            <div class="match future-match" data-match="13">
+                                <div class="match-slot future-slot" data-bracket="s1-a">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot future-slot" data-bracket="s1-b">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                            <div class="match future-match" data-match="14">
+                                <div class="match-slot future-slot" data-bracket="s2-a">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="vs-indicator">VS</div>
+                                <div class="match-slot future-slot" data-bracket="s2-b">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="connector connector-right"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Finals -->
+                    <div class="round round-4 finals">
+                        <h3 class="round-title">Finals</h3>
+                        <div class="matches">
+                            <div class="match future-match championship" data-match="15">
+                                <div class="trophy-glow"></div>
+                                <div class="match-slot future-slot" data-bracket="f1-a">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                                <div class="vs-indicator championship-vs">⚔️</div>
+                                <div class="match-slot future-slot" data-bracket="f1-b">
+                                    <span class="player-name">TBD</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="champion-slot" id="championSlot">
+                            <div class="crown">👑</div>
+                            <span class="champion-name">CHAMPION</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Modal -->
+        <div class="modal-overlay" id="registrationModal">
+            <div class="modal-container">
+                <div class="modal-glow"></div>
+                <button class="modal-close" onclick="closeModal()">×</button>
+                <h2 class="modal-title">Join the Battle</h2>
+                <p class="modal-subtitle">Slot #<span id="selectedSlot">1</span></p>
+                <form id="registrationForm" onsubmit="submitRegistration(event)">
+                    <div class="form-group">
+                        <label for="playerName">Player Tag</label>
+                        <input type="text" id="playerName" placeholder="Enter your gamer tag" required maxlength="20">
+                        <div class="input-glow"></div>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span>Lock In</span>
+                        <div class="btn-particles"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin Panel Modal -->
+        <div class="modal-overlay" id="adminModal">
+            <div class="modal-container admin-modal">
+                <div class="modal-glow"></div>
+                <button class="modal-close" onclick="closeAdminPanel()">×</button>
+                <h2 class="modal-title">⚙️ Admin Panel</h2>
+                <p class="modal-subtitle">Manage Tournament Players</p>
+                
+                <div class="admin-players-list" id="adminPlayersList">
+                    <!-- Players will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Player Modal -->
+        <div class="modal-overlay" id="editPlayerModal">
+            <div class="modal-container">
+                <div class="modal-glow"></div>
+                <button class="modal-close" onclick="closeEditModal()">×</button>
+                <h2 class="modal-title">Edit Player</h2>
+                <p class="modal-subtitle">Slot #<span id="editSlotNumber">1</span></p>
+                <form id="editPlayerForm" onsubmit="submitEditPlayer(event)">
+                    <div class="form-group">
+                        <label for="editPlayerName">Player Tag</label>
+                        <input type="text" id="editPlayerName" placeholder="Enter player name" required maxlength="20">
+                        <div class="input-glow"></div>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span>Save Changes</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 SmashArena • Built by Brilliant Engineers</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
